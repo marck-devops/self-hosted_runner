@@ -1,0 +1,19 @@
+name: Runner test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hostname:
+    runs-on: [self-hosted, ec2-runner]
+    steps:
+      - name: Show hostname
+        run: hostname
+
+      - name: Show machine details
+        run: |
+          uname -a
+          whoami

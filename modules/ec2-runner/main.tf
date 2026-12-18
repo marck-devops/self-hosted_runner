@@ -97,6 +97,7 @@ resource "aws_instance" "this" {
   # 2. Run it. The PAT goes in as an env var on the command, never written to a file.
   provisioner "remote-exec" {
     inline = [
+      "set -o errexit", # remote-exec does not stop on errors by default
       "chmod +x /tmp/install-runner.sh",
       "GH_PAT='${var.github_runner_token}' /tmp/install-runner.sh '${var.github_repo_url}' '${var.runner_name}' '${join(",", var.runner_labels)}' '${var.runner_version}'",
       "rm -f /tmp/install-runner.sh",
